@@ -5,6 +5,12 @@ import httpx
 from bs4 import BeautifulSoup
 from pydantic import HttpUrl
 
+headers = {
+    "User-Agent": (
+        "PageSearchBot/1.0 "
+        "(https://github.com/AveOtium/pagesearch)"
+    )
+}
 
 def resolve_url(base, href):
     try:
@@ -14,7 +20,7 @@ def resolve_url(base, href):
     if url.username or url.password:
         return None
     return str(url)
-
+httpx.stream
 
 def extract_links(html, final_url, selector, encoding=None):
     document = BeautifulSoup(html, "html5lib", from_encoding=encoding)
@@ -33,7 +39,7 @@ def extract_links(html, final_url, selector, encoding=None):
 
 def discover(url, selector):
     deadline = monotonic() + 30
-    with httpx.stream("GET", url, follow_redirects=True, timeout=10) as response:
+    with httpx.stream("GET", url, headers=headers, follow_redirects=True, timeout=10) as response:
         response.raise_for_status()
         media = response.headers.get("content-type", "").partition(";")[0].strip().lower()
         if media and media not in {"text/html", "application/xhtml+xml"}:
